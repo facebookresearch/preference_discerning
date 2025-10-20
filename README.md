@@ -42,7 +42,7 @@ We highly recommend to simply download the data from huggingface, as the prefere
 
 #### Download user preferences from huggingface
 
-To download the user preferences from huggingface, install the `huggingface-hub` package via pip and call
+To download the user preferences from [huggingface](https://huggingface.co/datasets/paischer101/preference_discerning), install the `huggingface-hub` package via pip and call
 
     huggingface-cli download paischer101/preference_discerning --local-dir=./dataset --repo-type dataset
 
