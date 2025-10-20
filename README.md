@@ -37,6 +37,22 @@ The configs directory contains all configurations for running and reproducing al
 
 ### Preference Approximation
 
+You can either re-produce our preference approximation or simply download the re-generated preferences used in this work from the huggingface hub.
+We highly recommend to simply download the data from huggingface, as the preference generation process is computationally very expensive.
+
+#### Download user preferences from huggingface
+
+To download the user preferences from huggingface, install the `huggingface-hub` package via pip and call
+
+    huggingface-cli download paischer101/preference_discerning --local-dir=./dataset --repo-type dataset
+
+in the `prefdisc` directory. This will automatically download and store the required dataframes in the `dataset` directory.
+Then simply execute the following command to convert them to the required json format:
+
+    python dataset/create_preference_dicts.py
+
+#### Reproducing Preference Approximation
+
 To reproduce our preference generation pipeline, navigate to the ```dataset``` directory and execute
 
     python approximate_preferences.py
@@ -47,11 +63,13 @@ Also consider using optimized libraries for that process, such as [vLLM](https:/
 The generation parameters in the script are being set to the default ones we used in our work.
 After generation, the script will automatically run our postprocessing pipeline and dump the generated user preferences as a json file.
 
-The first step after compiling the user preferences is to match them to ground truth items for the sequential recommendation task via
+#### Preference Matching and Benchmark Creation
+
+The first step after downloading/compiling the user preferences is to match them to ground truth items for the sequential recommendation task via
 
     python match_preferences_to_items.py --dataset Beauty
 
-The ```--dataset``` command line argument can take any of the five datasets used in this work.
+The ```--dataset``` command line argument can take any of the four datasets used in this work.
 By default this script uses a pre-trained Sentence-T5-XXL for the matching process.
 Next, you will need to perform sentiment classification on the item reviews and the generated user preferences via
 
@@ -109,14 +127,15 @@ This will load the ```result_dict.pkl``` for each seed for each method and avera
 
 If you found our work useful, please consider citing it
 
-    @misc{paischer_prefdisc_2024,
-      title={Preference Discerning with LLM-Enhanced Generative Retrieval},
-      author={Fabian Paischer and Liu Yang and Linfeng Liu and Shuai Shao and Kaveh Hassani and Jiacheng Li and Ricky Chen and Zhang Gabriel Li and Xialo Gao and Wei Shao and Xue Feng and Nima Noorshams and Sem Park and Bo Long and Hamid Eghbalzadeh},
-      year={2024},
-      eprint={2412.08604},
-      archivePrefix={arXiv},
-      primaryClass={cs.IR},
-      url={https://arxiv.org/abs/2412.08604},
+    @article{
+      paischer2025preference,
+      title={Preference Discerning with {LLM}-Enhanced Generative Retrieval},
+      author={Fabian Paischer and Liu Yang and Linfeng Liu and Shuai Shao and Kaveh Hassani and Jiacheng Li and Ricky T. Q. Chen and Zhang Gabriel Li and Xiaoli Gao and Wei Shao and Xue Feng and Nima Noorshams and Sem Park and Bo Long and Hamid Eghbalzadeh},
+      journal={Transactions on Machine Learning Research},
+      issn={2835-8856},
+      year={2025},
+      url={https://openreview.net/forum?id=74mrOdhvvT},
+      note={}
     }
 
 See the [CONTRIBUTING](CONTRIBUTING.md) file for how to help out.
