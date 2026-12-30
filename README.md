@@ -1,15 +1,11 @@
 ## [Preference Discerning with LLM-Enhanced Generative Retrieval](https://arxiv.org/abs/2412.08604)
 
 This repository contains code for the paper [Preference Discerning with LLM-Enhanced Generative Retrieval](https://arxiv.org/abs/2412.08604), including dataset generation for our evaluation benchmark, training RQ-VAE for semantic id generation, and training of multi-modal generative retrieval models.
-First, clone the repository and create a conde environment via
+First, clone the repository and create a conda environment via
 
-    git clone https://github.com/facebookresearch/prefdisc.git
-    cd prefdisc
+    git clone https://github.com/facebookresearch/preference_discerning.git
+    cd preference_discerning
     conda env create -f env.yml
-
-Alternatively, you can install all package dependencies via
-
-    pip install requirements.txt
 
 The structure of this repository is as follows
 
@@ -27,8 +23,7 @@ The structure of this repository is as follows
     ├── results                    # contains pickled results reported in the paper
     ├── LICENSE
     ├── README.md
-    ├── environment.yaml
-    ├── requirements.txt
+    ├── env.yml
     ├── utils.py                   # utils for training
     └── run.py                     # Main entry point for training
 
@@ -46,7 +41,7 @@ To download the user preferences from [huggingface](https://huggingface.co/datas
 
     huggingface-cli download paischer101/preference_discerning --local-dir=./dataset --repo-type dataset
 
-in the `prefdisc` directory. This will automatically download and store the required dataframes in the `dataset` directory.
+in the `preference_discerning` directory. This will automatically download and store the required dataframes in the `dataset` directory.
 Then simply execute the following command to convert them to the required json format:
 
     python dataset/create_preference_dicts.py
